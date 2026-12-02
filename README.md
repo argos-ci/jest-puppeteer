@@ -274,7 +274,7 @@ module.exports = {
 };
 ```
 
-You can further extend this configuration to connect to a remote instance of Chrome or customize the environment for your test runs.
+For a ready-to-use configuration for connecting to Chrome over CDP, see [Connecting to a remote Chrome browser](./packages/jest-puppeteer/README.md#connecting-to-a-remote-chrome-browser).
 
 ## API Reference
 
