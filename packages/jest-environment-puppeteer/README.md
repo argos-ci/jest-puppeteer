@@ -84,7 +84,7 @@ it("should fill an input", async () => {
 
 ### `global.context`
 
-Give access to a [browser context](https://pptr.dev/api/puppeteer.browsercontext) that is instantiated when the browser is launched. You can control whether each test has its own isolated browser context using the `browserContext` option in config.
+By default, `context` is the browser's [default context](https://pptr.dev/api/puppeteer.browsercontext). With `browserContext: "incognito"`, each test file gets its own context. Tests in that file share the context and its cookies, including when Jest runs with `--runInBand`.
 
 ### `global.jestPuppeteer.debug()`
 
@@ -101,7 +101,7 @@ it("should put test in debug mode", async () => {
 
 ### `global.jestPuppeteer.resetPage()`
 
-Reset global.page
+Close the current page and open a new one in the same context. Cookies persist across this reset.
 
 ```js
 beforeEach(async () => {
@@ -111,7 +111,7 @@ beforeEach(async () => {
 
 ### `global.jestPuppeteer.resetBrowser()`
 
-Reset global.browser, global.context, and global.page
+Reconnect to the browser and recreate the page. With `browserContext: "incognito"`, this also creates a fresh context. To start each test with an empty cookie jar, enable that option and await the reset before the test runs:
 
 ```js
 beforeEach(async () => {

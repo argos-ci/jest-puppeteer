@@ -264,7 +264,7 @@ module.exports = {
     headless: process.env.HEADLESS !== "false",
     dumpio: true, // Show browser console logs
   },
-  browserContext: "default", // Use "incognito" if you want isolated sessions per test
+  browserContext: "default", // Use "incognito" for a separate context per test file
   server: {
     command: "node server.js",
     port: 4444,
@@ -315,7 +315,7 @@ Jest-Puppeteer exposes several global objects and methods to facilitate test wri
   await jestPuppeteer.debug();
   ```
 
-- **`global.jestPuppeteer.resetPage()`**: Resets the `page` object before each test.
+- **`global.jestPuppeteer.resetPage()`**: Opens a new page in the same browser context. Cookies carry over to the new page.
 
   Example:
 
@@ -325,7 +325,7 @@ Jest-Puppeteer exposes several global objects and methods to facilitate test wri
   });
   ```
 
-- **`global.jestPuppeteer.resetBrowser()`**: Resets the `browser`, `context`, and `page` objects, ensuring a clean slate for each test.
+- **`global.jestPuppeteer.resetBrowser()`**: Reconnects to the browser and resets `context` and `page`. To isolate cookies between tests in the same file, set `browserContext: "incognito"` and use the hook below. This also works with `jest --runInBand`. With `browserContext: "default"`, the new page still uses the default context's cookies.
 
   Example:
 
